@@ -1,0 +1,17 @@
+{
+  "lens": "Simmer",
+  "target": "SPECS (Lens Studio preview; no glasses required)",
+  "lensStudioVersion": "5.25+ (fallback 5.23.2 if sign-in blocks CLAD)",
+  "units": "centimeters, world-anchored, nothing head-locked",
+  "objects": [
+    {"name":"PotAnchor_Rice","positionCm":[-32,102,0],"ringDiameterCm":14,"preset":"rice","color":"#ffb454"},
+    {"name":"PotAnchor_Egg","positionCm":[0,102,6],"ringDiameterCm":14,"preset":"egg","color":"#7ee0c3"},
+    {"name":"PotAnchor_Tea","positionCm":[32,102,0],"ringDiameterCm":14,"preset":"tea","color":"#ff8fa3"},
+    {"name":"SteamEmitter_x3","note":"one per pot, rate driven by steamLevel"},
+    {"name":"TipLabel","note":"single shared label, max 8 words, fades after 6s"},
+    {"name":"ChimeAudio","note":"one soft two-note chime, plays once per done pot"}
+  ],
+  "interaction": "pinch ring = start/pause/resume/reset (PinchHandler.ts)",
+  "textBudget": "mm:ss per pot + one 8-word tip; no menus, no panels",
+  "status": "spec authored on Linux; scene must be built by CLAD in Lens Studio on Windows 11/macOS and verified in preview"
+}

@@ -1,0 +1,2 @@
+{"name":"simmer-specs-lens","private":true,"type":"module",
+"scripts":{"test":"node --test"},"license":"MIT"}

@@ -1,0 +1,143 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simmer — timers that live on your pots | SPECS Lens concept</title>
+<meta name="description" content="Pinch a pot. Simmer watches the clock. A hands-free AR cooking Lens for Snap SPECS, planned for Learn AR with SPECS Round 3.">
+<meta property="og:title" content="Simmer — pinch a pot, the ring watches the clock">
+<meta property="og:image" content="assets/share-card.png">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;background:#17100c;color:#fff6ea;overflow-x:hidden}
+a{color:#ffb454}.wrap{max-width:1060px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:rgba(23,16,12,.72);border-bottom:1px solid #ffffff1c}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 0}.nav img{width:42px;height:42px;border-radius:12px}.nav b{font-size:20px;letter-spacing:.02em}
+.nav span{color:#ffd9a8;font-size:13px}.nav .cta{margin-left:auto;background:#ffb454;color:#2a1602;font-weight:800;padding:10px 16px;border-radius:999px;text-decoration:none}
+.hero{padding:34px 0 8px;text-align:center}.kicker{color:#7ee0c3;font-weight:800;letter-spacing:.18em;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(38px,9vw,76px);line-height:.98;margin:12px 0}h1 em{color:#ffb454;font-style:normal}
+.sub{color:#ffe3c2;font-size:clamp(16px,4.4vw,21px);max-width:640px;margin:auto;line-height:1.45}
+.ticker{overflow:hidden;white-space:nowrap;border-block:1px solid #ffffff22;margin:26px 0 0;padding:9px 0;color:#ffd9a8;font-weight:700}
+.ticker div{display:inline-block;animation:tick 26s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}
+.stage{position:relative;margin:22px auto 6px;border-radius:28px;overflow:hidden;border:1px solid #ffffff2a;box-shadow:0 30px 80px #0009;
+background:radial-gradient(600px 300px at 18% 0%,#ffe9b866,transparent 60%),linear-gradient(#3a2417,#241509 55%,#180d05);min-height:430px}
+.window{position:absolute;left:4%;top:6%;width:26%;height:44%;border-radius:14px;background:linear-gradient(#bfe8ff,#fff3cf);opacity:.85;box-shadow:0 0 60px #ffedb0aa}
+.window:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,#8a6a4a 48% 52%,transparent 52%),linear-gradient(transparent 48%,#8a6a4a 48% 52%,transparent 52%)}
+.shelf{position:absolute;right:5%;top:10%;font-size:30px;letter-spacing:8px;opacity:.9}
+.counter{position:absolute;left:0;right:0;bottom:0;height:27%;background:linear-gradient(#5a3a22,#33200f);border-top:6px solid #7a5230}
+.stove{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:min(92%,720px);height:19%;background:linear-gradient(#2b2b30,#101013);border-radius:18px;border:1px solid #ffffff33}
+.pots{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);width:min(94%,760px);display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.pot{position:relative;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;background:none;border:0;color:inherit;font:inherit;padding:0}
+.ring{--p:0deg;--c:#ffb454;width:min(27vw,148px);aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center;position:relative;
+background:conic-gradient(var(--c) var(--p),#ffffff26 var(--p));transition:transform .18s,filter .18s;filter:drop-shadow(0 0 14px #0008)}
+.ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a2f1c,#241407 70%)}
+.ring .t{position:relative;font-weight:900;font-size:clamp(19px,5.4vw,30px);font-variant-numeric:tabular-nums}
+.ring .lab{position:relative;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#ffd9a8}
+.pot:hover .ring,.pot:focus-visible .ring{transform:scale(1.05);filter:brightness(1.25) drop-shadow(0 0 20px var(--c))}
+.pot:active .ring{transform:scale(.96)}
+.vessel{font-size:clamp(52px,15vw,92px);line-height:1;margin-top:2px;filter:drop-shadow(0 14px 12px #000a)}
+.steam{position:absolute;left:50%;bottom:88%;width:8px;height:8px;border-radius:50%;background:#fff;opacity:0;pointer-events:none}
+@keyframes rise{0%{transform:translate(-50%,0) scale(.6);opacity:0}25%{opacity:.75}100%{transform:translate(calc(-50% + var(--dx)),-120px) scale(2.6);opacity:0}}
+.hud{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:16px 0 4px}
+button.act{background:#ffb454;color:#2a1602;border:0;font-weight:900;padding:13px 20px;border-radius:999px;font-size:16px;cursor:pointer}
+button.ghost{background:#ffffff14;color:#fff6ea;border:1px solid #ffffff33}
+.tip{min-height:52px;text-align:center;color:#ffe3c2;font-size:17px;padding:8px 18px 20px}
+.tip b{color:#7ee0c3}
+section{padding:44px 0}.grid{display:grid;gap:16px}@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:#ffffff0d;border:1px solid #ffffff20;border-radius:22px;padding:22px}.card h3{margin:.2em 0;font-size:22px}.card p{color:#ffe3c2;line-height:1.55}
+.num{font-size:44px;font-weight:900;color:#ffb454}.reveal{opacity:0;transform:translateY(24px);transition:.6s cubic-bezier(.22,1,.36,1)}.reveal.on{opacity:1;transform:none}
+.honest{background:#7ee0c314;border:1px solid #7ee0c355;border-radius:22px;padding:22px;line-height:1.6}
+footer{padding:34px 0 50px;color:#d8bfa4;font-size:14px;line-height:1.6}
+canvas#burst{position:fixed;inset:0;pointer-events:none;z-index:20}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<header><div class="wrap nav"><img src="assets/logo.png" alt="Simmer logo"><div><b>Simmer</b><br><span>SPECS Lens · web preview</span></div>
+<a class="cta" href="#play">▶ Pinch a pot</a></div></header>
+<main class="wrap">
+<div class="hero"><div class="kicker">Learn AR with SPECS · Round 3 concept</div>
+<h1>Pinch a pot.<br><em>The ring watches<br>the clock.</em></h1>
+<p class="sub">Wet hands, three burners, zero phone-touching. Simmer anchors a timer ring above each real pot on your stove — you cook, the glasses count.</p></div>
+<div class="ticker"><div>RICE 18:00 · EGG 07:00 · TEA 03:00 · HANDS FREE · NO MENUS · NO PHONE · ONE PINCH ·&nbsp;RICE 18:00 · EGG 07:00 · TEA 03:00 · HANDS FREE · NO MENUS · NO PHONE · ONE PINCH ·&nbsp;</div></div>
+
+<div class="stage" id="play" aria-label="Playable Simmer preview: tap a pot ring to start its timer">
+<div class="window"></div><div class="shelf">🫙🧂🌶️</div><div class="counter"></div><div class="stove"></div>
+<div class="pots" id="pots"></div></div>
+<div class="hud">
+<button class="act" id="all">🤏 Pinch all three</button>
+<button class="act ghost" id="speed">Demo speed: 60×</button>
+<button class="act ghost" id="sound">🔇 Sound off</button>
+<button class="act ghost" id="share">⬇ Share card PNG</button>
+</div>
+<p class="tip" id="tip">Tap a ring — that is the pinch. Tap again to pause. <b>Demo runs 60×</b> so tea finishes in 3 seconds.</p>
+
+<section class="reveal"><h2 style="font-size:34px">Why glasses, not a phone?</h2><div class="grid">
+<div class="card"><div class="num">0</div><h3>Phone touches</h3><p>Your hands are wet, floury, or holding a knife. A phone timer means washing, drying, unlocking. Simmer means one pinch in the air.</p></div>
+<div class="card"><div class="num">3</div><h3>Pots, one glance</h3><p>Each ring lives above its own pot and stays there when you turn to the sink. Location is the label — no list to decode.</p></div>
+<div class="card"><div class="num">1</div><h3>Gesture total</h3><p>Pinch starts, pauses, resumes, resets. No menus, no panels, almost no text: an arc and mm:ss. Built for the judging note — one focal point, augment the real room.</p></div>
+</div></section>
+
+<section class="reveal"><h2 style="font-size:34px">How the Lens is built</h2><div class="grid">
+<div class="card"><h3>👓 In Lens Studio</h3><p>World-anchored 14 cm rings over each burner, steam particle rate tied to progress, one soft chime, an 8-word tip that fades. Nothing head-locked.</p></div>
+<div class="card"><h3>🤖 By a coding agent</h3><p>Planned with the Devpost Learn skill pack (<code>plan-lens</code>), built through Snap CLAD + Lens Studio MCP in the preview — no SPECS glasses needed.</p></div>
+<div class="card"><h3>🧪 Logic proven here</h3><p>The timer state machine on this page is the same logic shipped in the Lens scripts, unit-tested with <code>node --test</code>. Try it above — it really runs.</p></div>
+</div></section>
+
+<section class="reveal"><div class="honest"><h3 style="margin-top:0">⚠️ Honest status — read before judging</h3>
+<p>This page is a <b>web preview of the concept</b>, not Lens Studio footage. Lens Studio 5.25 runs only on <b>Windows 11 / macOS 12+</b>; it cannot run on the Linux VM where this package was authored, so the Lens itself has <b>not yet been compiled or recorded in the Lens Studio preview</b>. The repo ships complete Lens source (TypeScript scripts, ring material spec, scene spec), the design brief draft, and exact build steps. Final submission still requires: run <code>plan-lens</code> + CLAD on a Windows/Mac machine, verify in preview, record the &lt;2 min YouTube demo of the preview, then submit on Devpost before <b>25 Jan 2027, 17:00 ET</b>. Nothing here fakes that proof.</p></div></section>
+</main>
+<footer class="wrap">Simmer by Agung Premana (Lyso) · Learn AR with SPECS Round 3 · $2,500 pool ($1,250 / $750 / $500) · Official: <a href="https://learn-specs.devpost.com/">learn-specs.devpost.com</a> · Source + build guide in the repo README.</footer>
+<canvas id="burst"></canvas>
+<script type="module">
+import {POTS,createTimer,pinch,tick,progress,remainingSec,formatClock,ringDegrees,steamLevel,sessionSummary} from "./src/logic.mjs";
+const timers=POTS.map(createTimer); let speed=60, sound=false, audio=null;
+const potsEl=document.getElementById("pots"), tip=document.getElementById("tip");
+POTS.forEach((p,i)=>{
+  const b=document.createElement("button"); b.className="pot"; b.setAttribute("aria-label",`Pinch ${p.label} timer`);
+  b.innerHTML=`<div class="ring" style="--c:${p.color}"><div><div class="t">${formatClock(p.minutes*60)}</div><div class="lab">${p.label}</div></div></div><div class="vessel">${p.emoji==="🍵"?"🫖":p.emoji==="🥚"?"🍳":"🍲"}</div>`;
+  b.onclick=()=>{const s=pinch(timers[i]); pop(); tip.innerHTML=s==="running"?`<b>${p.label} running.</b> Hands back to cooking.`:
+    s==="paused"?`<b>${p.label} paused.</b> Pinch again to resume.`:`<b>${p.label} reset.</b> Pinch to start.`;};
+  potsEl.appendChild(b);
+});
+function pop(){ if(!sound) return; audio??=new (window.AudioContext||window.webkitAudioContext)();
+  const o=audio.createOscillator(),g=audio.createGain(); o.frequency.value=660; g.gain.setValueAtTime(.12,audio.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.18); o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime+.2); }
+function chime(){ if(!sound) return; audio??=new (window.AudioContext||window.webkitAudioContext)();
+  [880,1318].forEach((f,k)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+k*.22;
+  o.frequency.value=f; g.gain.setValueAtTime(.16,t); g.gain.exponentialRampToValueAtTime(.001,t+.7);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t+.75);}); }
+function burst(){ const c=document.getElementById("burst"),x=c.getContext("2d"); c.width=innerWidth;c.height=innerHeight;
+  const ps=Array.from({length:90},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*11,vy:-Math.random()*9-3,
+  r:3+Math.random()*5,col:["#ffb454","#7ee0c3","#ff8fa3","#fff6ea"][Math.random()*4|0],l:1}));
+  (function f(){x.clearRect(0,0,c.width,c.height);let alive=false;
+   for(const p of ps){if(p.l<=0)continue;alive=true;p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.l-=.016;
+   x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}
+   if(alive)requestAnimationFrame(f);})(); }
+let last=performance.now(), steamAcc=0;
+function frame(now){ const dt=Math.min(.1,(now-last)/1000); last=now; steamAcc+=dt;
+  timers.forEach((t,i)=>{ const before=t.state; tick(t,dt,speed);
+    const pot=potsEl.children[i], ring=pot.querySelector(".ring");
+    ring.style.setProperty("--p",ringDegrees(t)+"deg");
+    ring.querySelector(".t").textContent=t.state==="done"?"DONE ✓":formatClock(remainingSec(t));
+    if(before!=="done"&&t.state==="done"){ chime(); burst();
+      tip.innerHTML=`<b>${POTS[i].label} done!</b> ${POTS[i].tip}` +
+        (sessionSummary(timers).allDone?" <b>All three done — dinner is served. 🎉</b>":""); }
+    if(steamAcc>.14 && Math.random()<steamLevel(t)){ const s=document.createElement("div"); s.className="steam";
+      s.style.setProperty("--dx",(Math.random()*44-22)+"px"); s.style.animation="rise 1.6s ease-out forwards";
+      pot.appendChild(s); setTimeout(()=>s.remove(),1700); }
+  });
+  if(steamAcc>.14)steamAcc=0;
+  requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+document.getElementById("all").onclick=()=>{timers.forEach(t=>{if(t.state==="idle"||t.state==="paused")pinch(t)});pop();
+  tip.innerHTML="<b>All three running.</b> This is the whole interface. Go cook.";};
+const sp=document.getElementById("speed"); sp.onclick=()=>{speed=speed===60?1:60;sp.textContent=`Demo speed: ${speed}×`;};
+const so=document.getElementById("sound"); so.onclick=()=>{sound=!sound;so.textContent=sound?"🔊 Sound on":"🔇 Sound off";if(sound)pop();};
+document.getElementById("share").onclick=()=>{ const done=sessionSummary(timers).done;
+  const c=document.createElement("canvas");c.width=1200;c.height=630;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,1200,630);g.addColorStop(0,"#3a2417");g.addColorStop(1,"#17100c");
+  x.fillStyle=g;x.fillRect(0,0,1200,630);x.fillStyle="#ffb454";x.font="900 92px system-ui";
+  x.fillText("Simmer",70,160);x.fillStyle="#fff6ea";x.font="600 44px system-ui";
+  x.fillText("Pinch a pot. The ring watches the clock.",70,240);
+  x.font="900 120px system-ui";x.fillText("🍲 🍳 🫖",70,420);
+  x.fillStyle="#7ee0c3";x.font="700 40px system-ui";
+  x.fillText(`${done}/3 pots done · hands free · SPECS Lens`,70,540);
+  const a=document.createElement("a");a.download="simmer-share-card.png";a.href=c.toDataURL("image/png");a.click(); };
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("on")),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script></body></html>
